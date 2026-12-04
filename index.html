@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Denuncia Ciudadana Anónima | S.M.A.R.T.</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="app.js" defer></script>
 </head>
@@ -47,7 +49,18 @@
             </select>
 
             <label for="ubicacion">Ubicación del Incidente:</label>
-            <input type="text" id="ubicacion" name="ubicacion" placeholder="Calle, Colonia, Referencias en Parras" required>
+            <input type="text" id="ubicacion" name="ubicacion" placeholder="Calle, Colonia, Referencias en Parras o selecciona en el mapa" required>
+
+            <button type="button" id="btn-toggle-mapa" style="margin-top:8px; padding:10px; font-size:14px; background:#0d3b66;">
+                Seleccionar ubicación en el mapa
+            </button>
+
+            <div id="contenedor-mapa" style="display:none; margin-top:10px;">
+                <div id="mapa-incidente" style="height:280px; width:100%; border-radius:5px; border:1px solid #ccc;"></div>
+                <small id="coordenadas-texto" style="display:block; margin-top:6px; color:#555;">
+                    Haz clic en el mapa para colocar el marcador.
+                </small>
+            </div>
 
             <label for="descripcion">Descripción Detallada:</label>
             <textarea id="descripcion" name="descripcion" rows="5" placeholder="Describe brevemente la falla o situación..." required></textarea>
